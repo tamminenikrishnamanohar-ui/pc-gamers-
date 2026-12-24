@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JingleRush: Christmas Gift Dash</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <rect x="5" y="17" width="30" height="20" rx="2" fill="#D94C4C"/>
+      <rect x="3" y="11" width="34" height="8" rx="2" fill="#D94C4C"/>
+      <rect x="17" y="11" width="6" height="26" fill="#FFD66B"/>
+      <path d="M20 11C9 12 8 1 15 3c3 1 5 5 5 8 0-3 2-7 5-8 7-2 6 9-5 8z" fill="#FFD66B"/>
+    </svg>
+    <div>
+      <h1>JingleRush</h1>
+      <p>Collect the Magic. Beat Your Best.</p>
+    </div>
+    <button id="mute" type="button">Sound on</button>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="480" height="640" aria-label="Christmas Gift Dash play area"></canvas>
+
+    <div id="hud" hidden>
+      <span>Score <b id="score">0</b></span>
+      <span>Time <b id="time">60</b></span>
+      <span>Lives <b id="lives"></b></span>
+      <span>Best <b id="best">0</b></span>
+      <button id="pause" type="button">Pause</button>
+    </div>
+
+    <section id="menu" class="screen">
+      <h2>Christmas Gift Dash</h2>
+      <p>Steer Santa’s sleigh for 60 seconds. Catch presents and dodge the ice. Catch the wished present for double points.</p>
+      <ul class="key">
+        <li><i style="background:#D94C4C"></i>Present +10</li>
+        <li><i style="background:#FFD66B"></i>Golden +30</li>
+        <li><i style="background:#72C69B"></i>Magical +50</li>
+        <li><i class="ice"></i>Ice: lose a life</li>
+      </ul>
+      <form id="startForm">
+        <label for="name">Your name</label>
+        <input id="name" maxlength="12" placeholder="Player" autocomplete="off">
+        <button type="submit">Start game</button>
+      </form>
+      <p class="small">Move with arrow keys or WASD, or drag with your finger or mouse. Press P to pause.</p>
+      <button id="showBoard" type="button" class="plain">View leaderboard</button>
+    </section>
+
+    <section id="paused" class="screen" hidden>
+      <h2>Paused</h2>
+      <button id="resume" type="button">Resume</button>
+    </section>
+
+    <section id="over" class="screen" hidden>
+      <h2 id="overTitle">Game over</h2>
+      <p class="big" id="finalScore">0</p>
+      <p id="message"></p>
+      <button id="again" type="button">Play again</button>
+      <button id="home" type="button" class="plain">Change player</button>
+      <h3>Top 10</h3>
+      <ol class="board"></ol>
+    </section>
+
+    <section id="boardScreen" class="screen" hidden>
+      <h2>Top 10</h2>
+      <ol class="board"></ol>
+      <button id="back" type="button">Back</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

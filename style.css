@@ -1,0 +1,126 @@
+/* Colours from the PRD */
+:root {
+  --evergreen: #12352B;
+  --red: #D94C4C;
+  --gold: #FFD66B;
+  --snow: #F5F5F0;
+  --mint: #72C69B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--evergreen);
+  color: var(--snow);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+}
+
+h1, h2, h3, .big { font-family: Georgia, "Times New Roman", serif; }
+
+header {
+  width: min(100%, 480px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+header h1 { font-size: 1.5rem; color: var(--gold); line-height: 1.1; }
+header p { font-size: 0.75rem; }
+#mute { margin-left: auto; }
+
+/* The stage keeps a 3:4 shape and fits the screen height */
+#stage {
+  position: relative;
+  width: min(100%, 480px, 75dvh);
+  aspect-ratio: 3 / 4;
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  font-size: 0.85rem;
+  background: rgba(8, 28, 22, 0.75);
+}
+#hud b { color: var(--gold); font-size: 1.15rem; }
+#lives { letter-spacing: 2px; }
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 18px;
+  text-align: center;
+  background: rgba(10, 35, 28, 0.88);
+}
+/* Centres short screens without cutting off tall ones */
+.screen::before, .screen::after { content: ""; margin: auto; }
+.screen > * { flex-shrink: 0; }
+
+h2 { font-size: 1.7rem; color: var(--gold); }
+.big { font-size: 4rem; color: var(--gold); line-height: 1; }
+.small { font-size: 0.75rem; opacity: 0.8; }
+
+button {
+  font: bold 0.95rem "Trebuchet MS", sans-serif;
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-bottom: 3px solid #9d2f2f;
+  border-radius: 8px;
+  padding: 9px 20px;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button:active { transform: translateY(2px); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+button.plain, #mute, #pause {
+  background: transparent;
+  border: 1px solid var(--snow);
+  font-size: 0.8rem;
+  padding: 5px 10px;
+}
+
+form { display: flex; flex-direction: column; gap: 8px; width: 220px; }
+input {
+  font-size: 1rem;
+  text-align: center;
+  padding: 8px;
+  border: 2px solid var(--mint);
+  border-radius: 8px;
+}
+
+.key {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 18px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+.key i { display: inline-block; width: 13px; height: 13px; margin-right: 6px; border-radius: 3px; }
+.key .ice { background: #bfe9ff; transform: rotate(45deg); }
+
+.board { width: 100%; max-width: 300px; text-align: left; padding-left: 28px; }
+.board li { padding: 3px 0; border-bottom: 1px dashed rgba(245, 245, 240, 0.25); }
+.board span { float: right; color: var(--gold); font-weight: bold; }
+.board li.you { color: var(--mint); }
